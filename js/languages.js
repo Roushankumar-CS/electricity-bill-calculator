@@ -1,0 +1,262 @@
+(function (global) {
+  'use strict';
+
+  const LANGUAGES = {
+    en: {
+      code: 'en',
+      name: 'English',
+      nativeName: 'English',
+      bcp47: 'en-US',
+      rtl: false,
+      flag: '🇺🇸',
+      digits: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
+      pointWord: 'point',
+      minusWord: 'negative',
+      sampleVoice: 'twenty five times four plus twelve',
+      operators: {
+        add: ['plus', 'add', 'added to'],
+        sub: ['minus', 'subtract', 'less', 'take away'],
+        mul: ['times', 'multiplied by', 'multiply by', 'multiply', 'into', 'x'],
+        div: ['divided by', 'divide by', 'over'],
+        mod: ['percent of', 'percent', 'modulo', 'mod'],
+        openParen: ['open parenthesis', 'open bracket', 'left parenthesis'],
+        closeParen: ['close parenthesis', 'close bracket', 'right parenthesis'],
+        equals: ['equals', 'equal to', 'is', 'calculate', 'what is', 'evaluate'],
+        clear: ['clear', 'all clear', 'reset', 'ac'],
+        backspace: ['backspace', 'delete', 'undo', 'erase']
+      }
+    },
+    es: {
+      code: 'es',
+      name: 'Spanish',
+      nativeName: 'Español',
+      bcp47: 'es-ES',
+      rtl: false,
+      flag: '🇪🇸',
+      digits: ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'],
+      pointWord: 'punto',
+      minusWord: 'menos',
+      sampleVoice: 'veinticinco por cuatro más doce',
+      operators: {
+        add: ['más', 'mas', 'sumado a'],
+        sub: ['menos', 'restado'],
+        mul: ['por', 'multiplicado por'],
+        div: ['dividido por', 'dividido entre', 'entre'],
+        mod: ['por ciento', 'módulo'],
+        openParen: ['abrir paréntesis'],
+        closeParen: ['cerrar paréntesis'],
+        equals: ['igual', 'es igual a', 'cuánto es', 'calcula'],
+        clear: ['borrar todo', 'limpiar', 'reiniciar'],
+        backspace: ['borrar', 'retroceso']
+      }
+    },
+    fr: {
+      code: 'fr',
+      name: 'French',
+      nativeName: 'Français',
+      bcp47: 'fr-FR',
+      rtl: false,
+      flag: '🇫🇷',
+      digits: ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'],
+      pointWord: 'virgule',
+      minusWord: 'moins',
+      sampleVoice: 'vingt-cinq fois quatre plus douze',
+      operators: {
+        add: ['plus', 'ajouté à'],
+        sub: ['moins'],
+        mul: ['fois', 'multiplié par'],
+        div: ['divisé par', 'sur'],
+        mod: ['pour cent', 'modulo'],
+        openParen: ['ouvrir parenthèse'],
+        closeParen: ['fermer parenthèse'],
+        equals: ['égale', 'égal', 'combien font', 'calcule'],
+        clear: ['tout effacer', 'effacer', 'réinitialiser'],
+        backspace: ['retour', 'supprimer']
+      }
+    },
+    de: {
+      code: 'de',
+      name: 'German',
+      nativeName: 'Deutsch',
+      bcp47: 'de-DE',
+      rtl: false,
+      flag: '🇩🇪',
+      digits: ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'],
+      pointWord: 'Komma',
+      minusWord: 'minus',
+      sampleVoice: 'fünfundzwanzig mal vier plus zwölf',
+      operators: {
+        add: ['plus', 'und'],
+        sub: ['minus', 'weniger'],
+        mul: ['mal', 'multipliziert mit'],
+        div: ['geteilt durch', 'durch'],
+        mod: ['prozent', 'modulo'],
+        openParen: ['klammer auf'],
+        closeParen: ['klammer zu'],
+        equals: ['gleich', 'ist gleich', 'was ist'],
+        clear: ['alles löschen', 'löschen', 'zurücksetzen'],
+        backspace: ['zurück']
+      }
+    },
+    hi: {
+      code: 'hi',
+      name: 'Hindi',
+      nativeName: 'हिन्दी',
+      bcp47: 'hi-IN',
+      rtl: false,
+      flag: '🇮🇳',
+      digits: ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ'],
+      digitsTranslit: ['shunya', 'ek', 'do', 'teen', 'chaar', 'paanch', 'chhah', 'saat', 'aath', 'nau'],
+      pointWord: 'दशमलव',
+      pointTranslit: 'dashamlav',
+      minusWord: 'ऋण',
+      minusTranslit: 'rin',
+      sampleVoice: 'पच्चीस गुणा चार जमा बारह',
+      operators: {
+        add: ['जमा', 'प्लस', 'और', 'जोड़', 'जोड़'],
+        sub: ['घटा', 'माइनस', 'कम'],
+        mul: ['गुणा', 'गुना'],
+        div: ['भाग', 'बटा', 'डिवाइड'],
+        mod: ['प्रतिशत', 'फीसदी'],
+        openParen: ['ब्रैकेट शुरू'],
+        closeParen: ['ब्रैकेट बंद'],
+        equals: ['बराबर', 'कितना हुआ'],
+        clear: ['साफ करो', 'क्लियर', 'रीसेट'],
+        backspace: ['मिटाओ', 'पीछे']
+      }
+    },
+    ja: {
+      code: 'ja',
+      name: 'Japanese',
+      nativeName: '日本語',
+      bcp47: 'ja-JP',
+      rtl: false,
+      flag: '🇯🇵',
+      digits: ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'],
+      digitsTranslit: ['zero', 'ichi', 'ni', 'san', 'yon', 'go', 'roku', 'nana', 'hachi', 'kyuu'],
+      pointWord: '点',
+      pointTranslit: 'ten',
+      minusWord: 'マイナス',
+      minusTranslit: 'mainasu',
+      sampleVoice: '二十五 かける 四 たす 十二',
+      operators: {
+        add: ['たす', '足す', 'プラス'],
+        sub: ['ひく', '引く', 'マイナス'],
+        mul: ['かける', '掛ける'],
+        div: ['わる', '割る'],
+        mod: ['パーセント'],
+        openParen: ['かっこ'],
+        closeParen: ['かっことじ'],
+        equals: ['イコール', 'は'],
+        clear: ['クリア', 'リセット'],
+        backspace: ['一文字消す']
+      }
+    },
+    zh: {
+      code: 'zh',
+      name: 'Chinese',
+      nativeName: '中文',
+      bcp47: 'zh-CN',
+      rtl: false,
+      flag: '🇨🇳',
+      digits: ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'],
+      digitsTranslit: ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'],
+      pointWord: '点',
+      pointTranslit: 'diǎn',
+      minusWord: '负',
+      minusTranslit: 'fù',
+      sampleVoice: '二十五 乘以 四 加 十二',
+      operators: {
+        add: ['加上', '加'],
+        sub: ['减去', '减'],
+        mul: ['乘以', '乘'],
+        div: ['除以', '除'],
+        mod: ['百分之'],
+        openParen: ['左括号'],
+        closeParen: ['右括号'],
+        equals: ['等于', '是多少'],
+        clear: ['清除', '归零'],
+        backspace: ['退格', '删除']
+      }
+    },
+    pt: {
+      code: 'pt',
+      name: 'Portuguese',
+      nativeName: 'Português',
+      bcp47: 'pt-BR',
+      rtl: false,
+      flag: '🇧🇷',
+      digits: ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'],
+      pointWord: 'vírgula',
+      minusWord: 'menos',
+      sampleVoice: 'vinte e cinco vezes quatro mais doze',
+      operators: {
+        add: ['mais', 'somado a'],
+        sub: ['menos'],
+        mul: ['vezes', 'multiplicado por'],
+        div: ['dividido por'],
+        mod: ['por cento'],
+        openParen: ['abrir parênteses'],
+        closeParen: ['fechar parênteses'],
+        equals: ['igual', 'quanto é'],
+        clear: ['limpar tudo', 'limpar'],
+        backspace: ['apagar']
+      }
+    },
+    it: {
+      code: 'it',
+      name: 'Italian',
+      nativeName: 'Italiano',
+      bcp47: 'it-IT',
+      rtl: false,
+      flag: '🇮🇹',
+      digits: ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove'],
+      pointWord: 'virgola',
+      minusWord: 'meno',
+      sampleVoice: 'venticinque per quattro più dodici',
+      operators: {
+        add: ['più'],
+        sub: ['meno'],
+        mul: ['per', 'moltiplicato per'],
+        div: ['diviso'],
+        mod: ['per cento'],
+        openParen: ['aperta parentesi'],
+        closeParen: ['chiusa parentesi'],
+        equals: ['uguale', 'quanto fa'],
+        clear: ['cancella tutto', 'azzera'],
+        backspace: ['cancella']
+      }
+    },
+    ar: {
+      code: 'ar',
+      name: 'Arabic',
+      nativeName: 'العربية',
+      bcp47: 'ar-SA',
+      rtl: true,
+      flag: '🇸🇦',
+      digits: ['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'],
+      digitsTranslit: ['sifr', 'wahid', 'ithnan', 'thalatha', 'arba‘a', 'khamsa', 'sitta', 'sab‘a', 'thamaniya', 'tis‘a'],
+      pointWord: 'فاصلة',
+      pointTranslit: 'fasila',
+      minusWord: 'سالب',
+      minusTranslit: 'salib',
+      sampleVoice: 'خمسة وعشرون ضرب أربعة زائد اثنا عشر',
+      operators: {
+        add: ['زائد', 'جمع'],
+        sub: ['ناقص', 'طرح'],
+        mul: ['ضرب', 'في'],
+        div: ['قسمة', 'على'],
+        mod: ['بالمئة', 'في المئة'],
+        openParen: ['افتح قوس'],
+        closeParen: ['اغلق قوس'],
+        equals: ['يساوي', 'كم يساوي'],
+        clear: ['مسح الكل', 'تصفير'],
+        backspace: ['حذف']
+      }
+    }
+  };
+
+  global.VoiceCalc = global.VoiceCalc || {};
+  global.VoiceCalc.LANGUAGES = LANGUAGES;
+  global.VoiceCalc.LANGUAGE_ORDER = ['en', 'es', 'fr', 'de', 'hi', 'ja', 'zh', 'pt', 'it', 'ar'];
+})(typeof window !== 'undefined' ? window : globalThis);

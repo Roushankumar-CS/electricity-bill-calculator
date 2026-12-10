@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaCalc — Voice Assistant Calculator &amp; Digit-Words Translator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/languages.js"></script>
+  <script defer src="js/number-words.js"></script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/voice.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎙️</div>
+        <div>
+          <h1>LinguaCalc</h1>
+          <p class="subtitle">Voice Assistant Calculator &amp; Multilingual Digit-Words Translator</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="toggle-chip" title="Automatically speak calculator results">
+          <input type="checkbox" id="autoSpeakToggle" checked />
+          <span>Auto-Speak</span>
+        </label>
+
+        <label class="rate-control" title="Speech rate">
+          <span>Speed</span>
+          <input type="range" id="speechRateInput" min="0.6" max="1.5" step="0.1" value="1" />
+          <span id="speechRateValue">1.0×</span>
+        </label>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+          ☀️
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- LEFT COLUMN: VOICE ASSISTANT + CALCULATOR + HISTORY -->
+      <section class="calc-column">
+        <!-- Voice Assistant Card -->
+        <div class="card voice-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="badge badge-accent">Voice Assistant</span>
+              <span id="voiceSupportBadge" class="status-pill">Ready</span>
+            </div>
+            <div class="lang-select-wrap">
+              <label for="voiceLangSelect" class="sr-only">Voice Language</label>
+              <select id="voiceLangSelect" class="select-sm" title="Spoken input &amp; result language"></select>
+            </div>
+          </div>
+
+          <div class="voice-controls">
+            <button type="button" id="micBtn" class="mic-btn" aria-pressed="false">
+              <span class="mic-ring"></span>
+              <span class="mic-icon">🎤</span>
+              <span id="micBtnLabel">Tap to Speak</span>
+            </button>
+
+            <form id="voiceCommandForm" class="voice-text-form">
+              <input
+                type="text"
+                id="voiceCommandInput"
+                placeholder="Or type a voice command (e.g. '25 times 4 plus 12')"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-primary btn-sm">Run</button>
+            </form>
+          </div>
+
+          <div class="voice-samples">
+            <span class="muted-label">Try:</span>
+            <button type="button" class="sample-chip" data-voice-sample="sample">Sample in selected language</button>
+            <button type="button" class="sample-chip" data-voice-cmd="translate 2026 to spanish">translate 2026 to spanish</button>
+            <button type="button" class="sample-chip" data-voice-cmd="50 percent of 240">50% of 240</button>
+          </div>
+
+          <div id="voiceFeedback" class="voice-feedback" aria-live="polite">
+            Say or type a calculation, e.g. <em>"twenty five plus thirty two"</em> or <em>"translate 42 to hindi"</em>.
+          </div>
+        </div>
+
+        <!-- Calculator Card -->
+        <div class="card calculator-card">
+          <div class="calc-display">
+            <div id="calcExpression" class="calc-expression" aria-label="Expression"></div>
+            <div id="calcResult" class="calc-result" aria-live="polite">0</div>
+            <div id="calcResultWordsPreview" class="calc-words-preview">zero</div>
+            <div class="display-actions">
+              <button type="button" id="speakResultBtn" class="pill-btn" title="Speak result in selected voice language">
+                🔊 Speak Result
+              </button>
+              <button type="button" id="copyResultBtn" class="pill-btn" title="Copy numeric result">
+                📋 Copy
+              </button>
+              <button type="button" id="sendToTranslatorBtn" class="pill-btn" title="Send to translator">
+                🌐 Translate
+              </button>
+            </div>
+          </div>
+
+          <div class="keypad">
+            <!-- Utility / Scientific-lite Strip -->
+            <button type="button" class="key key-fn" data-key="(">(</button>
+            <button type="button" class="key key-fn" data-key=")">)</button>
+            <button type="button" class="key key-fn" data-key="%">%</button>
+            <button type="button" class="key key-fn" data-action="negate">±</button>
+
+            <!-- Main 4x5 Grid -->
+            <button type="button" class="key key-danger" data-action="clear">AC</button>
+            <button type="button" class="key key-fn" data-action="backspace" aria-label="Backspace">⌫</button>
+            <button type="button" class="key key-fn" data-key="00">00</button>
+            <button type="button" class="key key-op" data-key="/">÷</button>
+
+            <button type="button" class="key" data-key="7">7</button>
+            <button type="button" class="key" data-key="8">8</button>
+            <button type="button" class="key" data-key="9">9</button>
+            <button type="button" class="key key-op" data-key="*">×</button>
+
+            <button type="button" class="key" data-key="4">4</button>
+            <button type="button" class="key" data-key="5">5</button>
+            <button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key key-op" data-key="-">−</button>
+
+            <button type="button" class="key" data-key="1">1</button>
+            <button type="button" class="key" data-key="2">2</button>
+            <button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key key-op" data-key="+">+</button>
+
+            <button type="button" class="key key-wide" data-key="0">0</button>
+            <button type="button" class="key" data-key=".">.</button>
+            <button type="button" class="key key-equals" data-action="equals">=</button>
+          </div>
+        </div>
+
+        <!-- History Card -->
+        <div class="card history-card">
+          <div class="card-header">
+            <h2>Calculation History</h2>
+            <button type="button" id="clearHistoryBtn" class="text-btn">Clear</button>
+          </div>
+          <ul id="historyList" class="history-list">
+            <li class="history-empty">No calculations yet.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: MULTILINGUAL DIGIT-WORDS TRANSLATOR -->
+      <section class="translator-column">
+        <div class="card translator-card">
+          <div class="translator-header">
+            <div>
+              <span class="badge badge-teal">Multilingual Translator</span>
+              <h2>Digit Words &amp; Number Translator</h2>
+            </div>
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="num-to-words" role="tab" aria-selected="true">
+                Digits → Words
+              </button>
+              <button type="button" class="tab-btn" data-tab="words-to-num" role="tab" aria-selected="false">
+                Words → Digits
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 1: DIGITS -> WORDS -->
+          <div id="tab-num-to-words" class="tab-panel active">
+            <div class="translator-controls">
+              <div class="field-group">
+                <label for="translatorNumberInput">Number to Translate</label>
+                <div class="input-with-action">
+                  <input type="text" id="translatorNumberInput" value="0" inputmode="decimal" placeholder="Enter any number e.g. 1234.5" />
+                  <label class="sync-pill" title="Keep synced with calculator display">
+                    <input type="checkbox" id="syncCalcToggle" checked />
+                    <span>Sync Calc</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="targetLangSelect">Primary Target Language</label>
+                <select id="targetLangSelect"></select>
+              </div>
+            </div>
+
+            <!-- Featured Translation Card -->
+            <div id="featuredTranslation" class="featured-box">
+              <div class="featured-top">
+                <span id="featuredLangLabel" class="featured-lang">🇺🇸 English</span>
+                <div class="featured-actions">
+                  <button type="button" id="speakFullWordsBtn" class="pill-btn">🔊 Speak Number</button>
+                  <button type="button" id="speakDigitWordsBtn" class="pill-btn">🔊 Speak Digits</button>
+                  <button type="button" id="copyWordsBtn" class="pill-btn">📋 Copy</button>
+                </div>
+              </div>
+
+              <div class="translation-block">
+                <div class="block-label">Full Number in Words</div>
+                <div id="featuredFullWords" class="full-words-text">zero</div>
+                <div id="featuredFullTranslit" class="translit-text" hidden></div>
+              </div>
+
+              <div class="translation-block">
+                <div class="block-label">Digit-by-Digit Breakdown</div>
+                <div id="featuredDigitChips" class="digit-chips"></div>
+                <div id="featuredDigitTranslit" class="translit-text" hidden></div>
+              </div>
+            </div>
+
+            <!-- All Languages Grid -->
+            <div class="all-langs-section">
+              <div class="section-subhead">
+                <h3>All Languages Comparison</h3>
+                <span class="muted-label">Click any card to focus or press 🔊 to hear it</span>
+              </div>
+              <div id="allLanguagesGrid" class="langs-grid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: WORDS -> DIGITS & TRANSLATE -->
+          <div id="tab-words-to-num" class="tab-panel" hidden>
+            <div class="translator-controls">
+              <div class="field-group full-span">
+                <label for="wordsInput">Enter Digit Words or Number Words (in any supported language)</label>
+                <div class="input-with-action">
+                  <input
+                    type="text"
+                    id="wordsInput"
+                    placeholder="e.g. 'four two five', 'two hundred thirty', 'mil doscientos', 'पाँच सौ', '二十五'"
+                    autocomplete="off"
+                  />
+                  <button type="button" id="micWordsBtn" class="btn-secondary btn-sm" title="Speak words to decode">🎤 Speak</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="word-samples">
+              <span class="muted-label">Examples:</span>
+              <button type="button" class="sample-chip" data-words-sample="two hundred forty five">two hundred forty five</button>
+              <button type="button" class="sample-chip" data-words-sample="seven zero nine point four">seven zero nine point four</button>
+              <button type="button" class="sample-chip" data-words-sample="mil doscientos treinta">mil doscientos treinta</button>
+              <button type="button" class="sample-chip" data-words-sample="vingt-cinq">vingt-cinq</button>
+              <button type="button" class="sample-chip" data-words-sample="पाँच सौ बीस">पाँच सौ बीस</button>
+              <button type="button" class="sample-chip" data-words-sample="三百四十五">三百四十五</button>
+            </div>
+
+            <div class="field-group target-row">
+              <label for="reverseTargetLangSelect">Translate Decoded Digits Into</label>
+              <select id="reverseTargetLangSelect"></select>
+            </div>
+
+            <div id="reverseResultBox" class="featured-box">
+              <div class="reverse-digits-row">
+                <div>
+                  <div class="block-label">Decoded Digits</div>
+                  <div id="decodedDigitsValue" class="decoded-digits">—</div>
+                  <div id="decodedModeBadge" class="muted-label"></div>
+                </div>
+                <div class="featured-actions">
+                  <button type="button" id="useDecodedInCalcBtn" class="btn-primary btn-sm" disabled>Use in Calculator</button>
+                  <button type="button" id="speakReverseBtn" class="pill-btn" disabled>🔊 Speak</button>
+                  <button type="button" id="copyReverseBtn" class="pill-btn" disabled>📋 Copy</button>
+                </div>
+              </div>
+
+              <div class="translation-block">
+                <div class="block-label">Translated Full Number Words</div>
+                <div id="reverseFullWords" class="full-words-text muted-placeholder">Type or speak digit words above...</div>
+                <div id="reverseFullTranslit" class="translit-text" hidden></div>
+              </div>
+
+              <div class="translation-block">
+                <div class="block-label">Translated Digit-by-Digit Words</div>
+                <div id="reverseDigitWords" class="digit-words-line muted-placeholder">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
